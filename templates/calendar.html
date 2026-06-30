@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Sync | Priorix AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/calendar.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation Anchor Component -->
+        <aside class="sidebar">
+            <div class="sidebar-brand"><span class="logo-dot"></span> Priorix<span>AI</span></div>
+            <nav class="sidebar-menu">
+                <a href="/dashboard" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Workspace</a>
+                <a href="/calendar" class="menu-item active"><i class="fa-solid fa-calendar-days"></i> Timeline Sync</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Architect</a>
+                <a href="/tasks" class="menu-item"><i class="fa-solid fa-list-check"></i> Task Core</a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-navbar">
+                <h2>Google Calendar Sync Environment</h2>
+                <button class="btn btn-primary" id="btn-trigger-autoschedule">
+                    <i class="fa-solid fa-bolt-lightning"></i> AI Auto-Schedule Matrix
+                </button>
+            </header>
+
+            <main class="calendar-workspace-grid">
+                <!-- Left Hand Column: Live Primary Calendar Agenda Feeds -->
+                <div class="glass-card panel-container">
+                    <h3><i class="fa-regular fa-calendar"></i> Current Live Agenda Items</h3>
+                    <div class="agenda-feed-sink" id="live-agenda-display-box">
+                        <div class="micro-loader"></div>
+                    </div>
+                </div>
+
+                <!-- Right Hand Column: AI Slot Suggestions Engine Output Area -->
+                <div class="glass-card panel-container">
+                    <h3><i class="fa-regular fa-lightbulb"></i> Identified Available Gaps</h3>
+                    <div class="agenda-feed-sink" id="free-slots-display-box">
+                        <!-- Free availability markers go here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="../static/js/calendar.js"></script>
+</body>
+</html>

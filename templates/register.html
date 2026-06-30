@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Priorix AI</title>
+    <!-- Core Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Shared variables & explicit design style sheets -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/auth.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-bg-blur tokens-adjusted"></div>
+        
+        <div class="auth-container glass-card fade-in">
+            <div class="auth-header">
+                <a href="/" class="logo"><span class="logo-dot"></span> Priorix<span>AI</span></a>
+                <h2>Start Planning Smarter</h2>
+                <p>Generate optimized hyper-focus pipelines in seconds.</p>
+            </div>
+
+            <!-- Enhanced Dynamic Error Banner System -->
+            <div class="alert-banner hidden" id="auth-alert">
+                <i class="fa-solid fa-circle-exclamation"></i> <span id="alert-message"></span>
+            </div>
+
+            <form id="register-form" class="auth-form" novalidate>
+                <div class="input-group">
+                    <label for="reg-name">Full Name</label>
+                    <div class="input-field">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="reg-name" placeholder="Alex Mercer" required>
+                    </div>
+                    <span class="validation-msg" id="name-validation"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-email">Email Address</label>
+                    <div class="input-field">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="reg-email" placeholder="name@company.com" required>
+                    </div>
+                    <span class="validation-msg" id="email-validation"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-pass">Password</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="reg-pass" placeholder="At least 8 characters" required>
+                        <button type="button" class="toggle-password" id="toggle-p1" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="reg-confirm" placeholder="Repeat your password" required>
+                        <button type="button" class="toggle-password" id="toggle-p2" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="validation-msg" id="password-validation"></span>
+                </div>
+
+                <div class="form-utils">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms-agree" required>
+                        <span class="checkmark"></span>
+                        I agree to the operational security regulations.
+                    </label>
+                    <span class="validation-msg" id="terms-validation"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-auth" id="submit-btn">
+                    <span>Create Free Account</span> <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or configure with</span>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-google" id="btn-google-login">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo">
+                Sign Up with Google Workspace
+            </button>
+
+            <div class="auth-footer text-center">
+                <p>Already tracking targets with us? <a href="/login" class="form-link intense">Sign In Instead</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Routing Architecture Pipeline -->
+    <script type="module">
+        import { auth, db } from "/static/js/firebase.js";
+        const initializedSuccessfully = true;
+        import { createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { syncServerSession, showNotification } from "/static/js/auth.js";
+
+        const form = document.getElementById('register-form');
+        const alertBanner = document.getElementById('auth-alert');
+        const alertMessage = document.getElementById('alert-message');
+        const submitBtn = document.getElementById('submit-btn');
+        const googleBtn = document.getElementById('btn-google-login');
+
+        // Helper to cleanly surface configuration errors to your custom alert element
+        function displayError(msg) {
+            alertMessage.textContent = msg;
+            alertBanner.classList.remove('hidden');
+        }
+
+        // Firebase Singleton Protection Checker
+        if (!initializedSuccessfully) {
+            displayError("Firebase is not configured. Please update firebase-config.js with your Firebase project's credentials.");
+            submitBtn.disabled = true;
+            googleBtn.disabled = true;
+        }
+
+        // Interactive password fields visibility toggle logic
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        });
+
+        // Registration form handler
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!initializedSuccessfully) return;
+            alertBanner.classList.add('hidden');
+
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-pass').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const termsAgree = document.getElementById('terms-agree').checked;
+
+            // Form Input Validations Matrix
+            if (!name || !email || !password) {
+                displayError("All registration criteria fields must be filled completely.");
+                return;
+            }
+            if (password.length < 8) {
+                displayError("Security constraint failure: Password must span at least 8 characters.");
+                return;
+            }
+            if (password !== confirm) {
+                displayError("Mismatch detected: Password confirmation inputs do not match.");
+                return;
+            }
+            if (!termsAgree) {
+                displayError("You must agree to the operational security regulations to proceed.");
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Sync context payload definitions to Firestore Cloud Engine
+                await setDoc(doc(db, "users", user.uid), {
+                    uid: user.uid,
+                    fullName: name,
+                    email: email,
+                    createdAt: new Date().toISOString(),
+                    profilePhoto: ""
+                });
+
+                const syncSuccess = await syncServerSession(user);
+                if (syncSuccess) {
+                    showNotification("Account provisioned successfully!");
+                    window.location.href = "/dashboard";
+                } else {
+                    throw new Error("Unable to map validation parameters back to platform application server.");
+                }
+            } catch (error) {
+                displayError(error.message);
+            }
+        });
+
+        // Google sign-up fallbacks handling inside registration space
+        googleBtn.addEventListener('click', async () => {
+            if (!initializedSuccessfully) return;
+            alertBanner.classList.add('hidden');
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (!userDoc.exists()) {
+                    await setDoc(doc(db, "users", user.uid), {
+                        uid: user.uid,
+                        fullName: user.displayName || "Google User",
+                        email: user.email,
+                        createdAt: new Date().toISOString(),
+                        profilePhoto: user.photoURL || ""
+                    });
+                }
+                
+                const syncSuccess = await syncServerSession(user);
+                if (syncSuccess) {
+                    showNotification("Authenticated with Google successfully.");
+                    window.location.href = "/dashboard";
+                } else {
+                    throw new Error("Core session synchronization failure.");
+                }
+            } catch (error) {
+                displayError(error.message);
+            }
+        });
+    </script>
+</body>
+</html>

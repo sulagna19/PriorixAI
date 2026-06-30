@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit & Goal Matrix | Priorix AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/goal.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand"><span class="logo-dot"></span> Priorix<span>AI</span></div>
+            <nav class="sidebar-menu">
+                <a href="/dashboard" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Workspace</a>
+                <a href="/calendar" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Timeline Sync</a>
+                <a href="/tasks" class="menu-item"><i class="fa-solid fa-list-check"></i> Task Core</a>
+                <a href="/goals" class="menu-item active"><i class="fa-solid fa-bullseye"></i> Goal & Habits</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-content">
+            <header class="top-navbar">
+                <h2>Habit Architecture & Strategic Goals</h2>
+                <div class="action-header-group">
+                    <button class="btn btn-secondary" id="btn-add-habit"><i class="fa-solid fa-plus"></i> New Habit</button>
+                    <button class="btn btn-primary" id="btn-add-goal"><i class="fa-solid fa-crosshairs"></i> New Core Goal</button>
+                </div>
+            </header>
+
+            <main class="goals-dashboard-grid">
+                
+                <!-- Left Hand Section: Habit Tracking Engine Grid -->
+                <div class="habits-column-space">
+                    <div class="section-title-row">
+                        <h3><i class="fa-solid fa-repeat"></i> Routine Tracking Engine</h3>
+                    </div>
+                    <div class="habits-list-holder" id="habits-viewport-sink">
+                        <!-- Instantiated habit rows inject here -->
+                    </div>
+                </div>
+
+                <!-- Right Hand Section: High-Level OKR Objectives -->
+                <div class="goals-column-space">
+                    <div class="section-title-row">
+                        <h3><i class="fa-solid fa-gradient fa-bullseye"></i> Macro Core Milestones</h3>
+                    </div>
+                    <div class="goals-list-holder" id="goals-viewport-sink">
+                        <!-- Dynamic Goal Progress bars insert here -->
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Generic Creation / Mutation Modal Layout Framework Overlay -->
+    <div class="modal-overlay hidden" id="tracker-modal">
+        <div class="modal-surface glass-card slide-down">
+            <div class="modal-header">
+                <h3 id="modal-title-text">Configure Metrics Node</h3>
+                <button class="close-modal-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="tracker-mutation-form" class="modal-form-body">
+                <input type="hidden" id="entity-type-flag">
+                
+                <div class="form-row-full">
+                    <label for="input-title">Objective/Habit Label Name</label>
+                    <input type="text" id="input-title" placeholder="Define measurable action metric..." required>
+                </div>
+
+                <div id="habit-frequency-block" class="form-row-full">
+                    <label for="select-frequency">Routine Cadence Period</label>
+                    <select id="select-frequency">
+                        <option value="Daily">Daily Operational Routine</option>
+                        <option value="Weekly">Weekly Sprint Standard</option>
+                    </select>
+                </div>
+
+                <div id="goal-target-block" class="form-grid-2x2 hidden">
+                    <div>
+                        <label for="input-current-progress">Starting Value</label>
+                        <input type="number" id="input-current-progress" value="0" min="0">
+                    </div>
+                    <div>
+                        <label for="input-target-metric">Target Target Metric</label>
+                        <input type="number" id="input-target-metric" value="100" min="1">
+                    </div>
+                </div>
+
+                <div class="modal-action-footer">
+                    <button type="submit" class="btn btn-primary">Commit Matrix Node</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts Integration Injection Block Architecture -->
+    <script type="module" src="../static/js/habit.js"></script>
+    <script type="module" src="../static/js/goal.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Priorix AI</title>
+    <!-- Core Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Design Implementation Stylesheets -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-dot"></span> Priorix<span>AI</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="/dashboard" class="menu-item active"><i class="fa-solid fa-chart-pie"></i>Workspace</a>
+                <a href="/calendar" class="menu-item"><i class="fa-solid fa-calendar-days"></i>Timeline Sync</a>
+                <a href="/goal" class="menu-item"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Architect</a>
+                <a href="/task" class="menu-item"><i class="fa-solid fa-list-check"></i>Task Core</a>
+                <a href="/analytics" class="menu-item"><i class="fa-solid fa-chart-line"></i>Analytics</a>
+                <a href="/settings" class="menu-item"><i class="fa-solid fa-gear"></i>Settings</a>
+
+</nav>
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Frame -->
+        <div class="main-content">
+            
+            <!-- Top Navbar Layer -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebar-mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search tasks, blueprints, context markers...">
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <div class="notification-hub">
+                        <button class="nav-icon-btn" aria-label="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notification-badge"></span>
+                        </button>
+                    </div>
+                    <div class="user-profile-menu">
+                        <div class="avatar" id="user-avatar-initials">U</div>
+                        <div class="user-meta">
+                            <span class="user-name" id="user-display-name">Loading Profile...</span>
+                            <span class="user-role">Developer Framework</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Container Grid Layout -->
+            <main class="dashboard-grid">
+                
+                <!-- Card 1: Today's Focus Block -->
+                <div class="dash-card glass-card span-2 highlight-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-bullseye"></i> Today's Focus Target</h4>
+                        <span class="badge badge-accent">Flow State</span>
+                    </div>
+                    <div class="focus-block-body">
+                        <h2 id="current-focus-title">Complete Priorix Dashboard Architecture Layout</h2>
+                        <p>Optimized Deep-Work Block: <strong>09:00 AM - 12:30 PM</strong></p>
+                        <div class="focus-progress-container">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                            <span class="progress-percentage">65% Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Productivity Metric Matrix -->
+                <div class="dash-card glass-card text-center">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-gauge-high"></i> Productivity Score</h4>
+                    </div>
+                    <div class="score-radial-wrapper">
+                        <div class="score-display">
+                            <h3>88</h3>
+                            <span>Optimal</span>
+                        </div>
+                    </div>
+                    <p class="score-summary">You are scaling +12% higher than your baseline metric yesterday.</p>
+                </div>
+
+                <!-- Card 3: Today's Dynamic Tasks Core -->
+                <div class="dash-card glass-card span-2 row-2">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-list-check"></i> Today's Process Schedule</h4>
+                        <button class="btn-text-action"><i class="fa-solid fa-plus"></i> Append Task</button>
+                    </div>
+                    <div class="task-list-box" id="dashboard-task-list">
+                        <!-- Tasks inject dynamically, adding sample fallbacks -->
+                        <div class="task-item-row completed">
+                            <label class="task-check-wrapper">
+                                <input type="checkbox" checked disabled>
+                                <span class="task-checkmark"></span>
+                            </label>
+                            <span class="task-title-text">Build login template configuration matrix</span>
+                            <span class="tag tag-blue">Auth</span>
+                        </div>
+                        <div class="task-item-row">
+                            <label class="task-check-wrapper">
+                                <input type="checkbox">
+                                <span class="task-checkmark"></span>
+                            </label>
+                            <span class="task-title-text">Implement dashboard.html views & structural cards</span>
+                            <span class="tag tag-pink">UI Core</span>
+                        </div>
+                        <div class="task-item-row">
+                            <label class="task-check-wrapper">
+                                <input type="checkbox">
+                                <span class="task-checkmark"></span>
+                            </label>
+                            <span class="task-title-text">Bind Gemini prompt pipelines for layout generation</span>
+                            <span class="tag tag-blue">AI Logic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Gemini AI Engine Suggestions -->
+                <div class="dash-card glass-card row-2 highlight-accent-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini Optimizations</h4>
+                    </div>
+                    <div class="ai-suggestions-stack">
+                        <div class="suggestion-bubble">
+                            <p><strong>Schedule Conflict Detected:</strong> "Your 1 PM meeting cuts right through your layout compilation window. Move focus blocks forward?"</p>
+                            <button class="btn btn-secondary btn-xs">Accept Remap</button>
+                        </div>
+                        <div class="suggestion-bubble">
+                            <p><strong>Energy Level Strategy:</strong> Based on yesterday's output logs, you execute code changes faster before noon. Keep heavy tasks early.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Quick Operational Commands -->
+                <div class="dash-card glass-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-bolt"></i> Quick Actions</h4>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="action-tile"><i class="fa-solid fa-brain"></i> <span>Sync AI</span></button>
+                        <button class="action-tile"><i class="fa-solid fa-arrow-rotate-left"></i> <span>Re-Block</span></button>
+                        <button class="action-tile"><i class="fa-solid fa-calendar-plus"></i> <span>Calendar</span></button>
+                        <button class="action-tile"><i class="fa-solid fa-fire"></i> <span>Focus Mode</span></button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Core Goal Analytics Progress -->
+                <div class="dash-card glass-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-chart-line"></i> Objective Progress</h4>
+                    </div>
+                    <div class="goals-list-stack">
+                        <div class="goal-progress-item">
+                            <div class="goal-meta-row"><span>Sprint Sprint Delivery</span> <span>75%</span></div>
+                            <div class="mini-progress-bar"><div class="fill" style="width: 75%;"></div></div>
+                        </div>
+                        <div class="goal-progress-item">
+                            <div class="goal-meta-row"><span>Firebase Sync Framework</span> <span>40%</span></div>
+                            <div class="mini-progress-bar"><div class="fill" style="width: 40%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: Habit Tracker Block -->
+                <div class="dash-card glass-card">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-calendar-check"></i> Consistency Loops</h4>
+                    </div>
+                    <div class="habit-tracker-list">
+                        <div class="habit-row">
+                            <span>Deep Coding (90m)</span>
+                            <div class="habit-dots">
+                                <span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span>
+                            </div>
+                        </div>
+                        <div class="habit-row">
+                            <span>Inbox Zero Check</span>
+                            <div class="habit-dots">
+                                <span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8: Critical Impending Deadlines -->
+                <div class="dash-card glass-card span-3">
+                    <div class="card-header">
+                        <h4><i class="fa-solid fa-hourglass-half"></i> Upcoming Deadlines Matrix</h4>
+                    </div>
+                    <table class="deadline-table">
+                        <thead>
+                            <tr>
+                                <th>Target Deliverable</th>
+                                <th>Context Scope</th>
+                                <th>Absolute Time Remaining</th>
+                                <th>Urgency Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Deploy Flask Backplane Engine</td>
+                                <td>Backend Core</td>
+                                <td>In 5 Hours</td>
+                                <td><span class="status-indicator High">Critical</span></td>
+                            </tr>
+                            <tr>
+                                <td>Firebase Host Validation Verification</td>
+                                <td>DevOps</td>
+                                <td>Tomorrow</td>
+                                <td><span class="status-indicator Medium">Normal</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Implementation Logic Interface Hooks Modules -->
+    <script type="module" src="../static/js/app-logic.js"></script>
+</body>
+</html>
+<!-- Card 4: Gemini AI Blueprint Engine Control -->
+<div class="dash-card glass-card row-2 highlight-accent-card">
+    <div class="card-header">
+        <h4><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini AI Architect</h4>
+    </div>
+    <div class="ai-generator-workspace">
+        <div class="input-inline-action-group">
+            <input type="text" id="ai-goal-input" placeholder="e.g., Finish AI Project...">
+            <button class="btn btn-primary btn-sm" id="btn-trigger-ai">Generate</button>
+        </div>
+
+        <!-- System Loading Overlay Container Component -->
+        <div class="ai-loading-container hidden" id="ai-processing-loader">
+            <div class="quantum-spinner"></div>
+            <p>Gemini is mapping project nodes...</p>
+        </div>
+
+        <!-- AI Dynamic Metadata Response Outputs Metrics Container -->
+        <div class="ai-insights-output-pane hidden" id="ai-response-insight-card">
+            <div class="insight-meta-badge-row">
+                <span class="status-indicator" id="ai-output-risk">Risk: Low</span>
+            </div>
+            <div class="suggestion-bubble">
+                <p><strong>Schedule strategy:</strong> <span id="ai-output-schedule"></span></p>
+            </div>
+            <div class="suggestion-bubble">
+                <p><strong>Day Target:</strong> <span id="ai-output-plan"></span></p>
+            </div>
+            <div class="suggestion-bubble motivation-callout">
+                <p><i class="fa-solid fa-fire"></i> <em id="ai-output-motivation"></em></p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="user-profile-widget">
+    {% if current_user %}
+        <img src="{{ current_user.get('profilePhoto') or '/static/img/default-avatar.png' }}" alt="Profile Photo" width="40">
+        <span>Welcome, {{ current_user.get('email') }}</span>
+        <form action="/api/auth/logout" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-link">Sign Out</button>
+        </form>
+    {% endif %}
+</div>

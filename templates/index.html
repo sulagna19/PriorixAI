@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priorix AI - Plan Smarter. Finish Faster.</title>
+    <!-- Google Typography & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Design Implementation Stylesheets -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/landing.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-dot"></span> Priorix<span>AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#demo">AI Demo</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-text">Login</a>
+                <a href="/register" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-blur"></div>
+        <div class="container hero-container">
+            <div class="hero-badge fade-in">✨ Next-Gen Productivity</div>
+            <h1 class="hero-title fade-in">Plan Smarter.<br><span class="text-gradient">Finish Faster.</span></h1>
+            <p class="hero-subtitle fade-in">Priorix AI dynamically transforms your messy daily to-dos into an optimized, Gemini-powered schedule seamlessly synced to Google Calendar.</p>
+            <div class="hero-buttons fade-in">
+                <a href="/register" class="btn btn-primary btn-lg">Get Started Free <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#demo" class="btn btn-secondary btn-lg">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container stats-grid">
+            <div class="stat-card glass-card scroll-reveal">
+                <h3 class="stat-number">10x</h3>
+                <p class="stat-label">Faster Daily Planning</p>
+            </div>
+            <div class="stat-card glass-card scroll-reveal">
+                <h3 class="stat-number">40%</h3>
+                <p class="stat-label">Boost in Focus Output</p>
+            </div>
+            <div class="stat-card glass-card scroll-reveal">
+                <h3 class="stat-number">250k+</h3>
+                <p class="stat-label">Tasks Automated</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Engineered for Hyper-Focus</h2>
+                <p class="section-subtitle">Ditch standard static planners. Let advanced AI handle the operational heavy lifting.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-card scroll-reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Cognitive Prioritization</h3>
+                    <p>Gemini analyzes task complexity, energy levels, and deadlines to auto-generate the perfect workflow sequence.</p>
+                </div>
+                <div class="feature-card glass-card scroll-reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                    <h3>Bi-Directional Calendar Sync</h3>
+                    <p>Instantaneous native updates directly into Google Calendar. Reschedule locally, reflect instantly.</p>
+                </div>
+                <div class="feature-card glass-card scroll-reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Smart Time-Blocking</h3>
+                    <p>Automatically reserves deep-work blocks while maintaining buffer zones for unexpected interruptions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">See Priorix AI in Action</h2>
+                <p class="section-subtitle">Type your raw brainstorming list, witness immediate AI orchestration.</p>
+            </div>
+            <div class="demo-window glass-card scroll-reveal">
+                <div class="demo-header">
+                    <div class="demo-dots"><span></span><span></span><span></span></div>
+                    <div class="demo-tab">Gemini Blueprint Engine</div>
+                </div>
+                <div class="demo-body">
+                    <div class="demo-input-block">
+                        <h4>Your Unstructured Thoughts:</h4>
+                        <div class="typewriter-box" id="demo-input-text"></div>
+                    </div>
+                    <div class="demo-arrow"><i class="fa-solid fa-circle-chevron-down"></i></div>
+                    <div class="demo-output-block hidden" id="demo-output">
+                        <h4>Generated Daily Architecture:</h4>
+                        <div class="timeline">
+                            <div class="timeline-item"><span class="time">09:00 AM</span> <span class="task block-work">Deep Work: Architecture Design Core</span></div>
+                            <div class="timeline-item"><span class="time">11:30 AM</span> <span class="task block-break">Buffer / Email Clearance</span></div>
+                            <div class="timeline-item"><span class="time">01:00 PM</span> <span class="task block-work">Review Firebase Data Models</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Three Steps to Deep Focus</h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item scroll-reveal">
+                    <div class="step-num">01</div>
+                    <h3>Dump Thoughts</h3>
+                    <p>Input tasks, rough priorities, or vague targets freely using standard natural language parsing.</p>
+                </div>
+                <div class="step-item scroll-reveal">
+                    <div class="step-num">02</div>
+                    <h3>AI Processing</h3>
+                    <p>Gemini optimizes workloads against context constraints, removing planning paralysis completely.</p>
+                </div>
+                <div class="step-item scroll-reveal">
+                    <div class="step-num">03</div>
+                    <h3>Execute Cleanly</h3>
+                    <p>Follow a sleek, context-aware timeline directly on your devices via Google Calendar updates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Validated by Builders</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card scroll-reveal">
+                    <p class="quote">"Priorix replaced an hour of morning decision anxiety with a beautiful, automated daily blueprint map."</p>
+                    <div class="user-details">
+                        <strong>Alex Mercer</strong><span>Senior DevOps Engineer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card scroll-reveal">
+                    <p class="quote">"The calendar mapping logic combined with Gemini optimization makes execution effortless."</p>
+                    <div class="user-details">
+                        <strong>Sarah Jenkins</strong><span>Product Founder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container architectural-faq">
+            <div class="section-header text-center">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item glass-card scroll-reveal">
+                    <div class="faq-question">
+                        <h3>How does the Gemini integration work?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Priorix structural pipelines pass tasks safely using dynamic templates securely over the Google Gemini API to return clean, structural JSON time blocks tailored natively around your current availability window.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card scroll-reveal">
+                    <div class="faq-question">
+                        <h3>Is my Google Calendar data secure?</h3>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. We use Google OAuth via Firebase Authentication. Your application tokens are securely retained only to interact with authorization configurations you explicitly control.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span class="logo-dot"></span> Priorix<span>AI</span></a>
+                <p>Plan Smarter. Finish Faster.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="#features">Features</a>
+                <a href="#demo">Demo</a>
+            </div>
+            <div class="footer-links">
+                <h4>Security</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Priorix AI. All architectural rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Execution Script -->
+    <script src="../static/js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Priorix AI</title>
+    <!-- Core Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Shared variables & explicit design style sheets -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/auth.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-bg-blur"></div>
+        
+        <div class="auth-container glass-card fade-in">
+            <!-- Brand header -->
+            <div class="auth-header">
+                <a href="/" class="logo"><span class="logo-dot"></span> Priorix<span>AI</span></a>
+                <h2>Welcome Back</h2>
+                <p>Enter your operational details to access your dashboard map.</p>
+            </div>
+
+            <!-- Dynamic Error Feedback System Banner -->
+            <div class="alert-banner hidden" id="auth-alert">
+                <i class="fa-solid fa-circle-exclamation"></i> <span id="alert-message">Error encountered.</span>
+            </div>
+
+            <!-- Main Interactive Email Form -->
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-field">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="email" placeholder="name@company.com" required>
+                    </div>
+                    <span class="validation-msg" id="email-validation"></span>
+                </div>
+
+                <div class="input-group">
+                    <div class="label-wrapper">
+                        <label for="password">Password</label>
+                        <a href="#" id="forgot-password-link" class="form-link">Forgot Password?</a>
+                    </div>
+                    <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="validation-msg" id="password-validation"></span>
+                </div>
+
+                <!-- Utilities tracking framework -->
+                <div class="form-utils">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="remember-me">
+                        <span class="checkmark"></span>
+                        Remember Me
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-auth" id="btn-submit">
+                    <span>Sign In</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+
+            <!-- Federated Third Party Provider Trigger Container -->
+            <button type="button" class="btn btn-secondary btn-google" id="btn-google-login">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo">
+                Connect with Google Calendar Account
+            </button>
+
+            <div class="auth-footer text-center">
+                <p>New to our optimization environment? <a href="/register" class="form-link intense">Create an Account</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialization Core Connection Script Module -->
+    <script type="module">
+        import { auth, googleProvider, db } from "/static/js/firebase.js";
+        const initializedSuccessfully = true;
+        import { signInWithEmailAndPassword, signInWithPopup, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { syncServerSession, showNotification } from "/static/js/auth.js";
+
+        const form = document.getElementById('login-form');
+        const alertBanner = document.getElementById('auth-alert');
+        const alertMessage = document.getElementById('alert-message');
+        const googleBtn = document.getElementById('btn-google-login');
+        const submitBtn = document.getElementById('btn-submit');
+
+        // Helper to display error banner smoothly
+        function displayError(msg) {
+            alertMessage.textContent = msg;
+            alertBanner.classList.remove('hidden');
+        }
+
+        // Configuration Verification Guard
+        if (!initializedSuccessfully) {
+            displayError("Firebase is not configured. Please update firebase-config.js with your Firebase project's credentials.");
+            googleBtn.disabled = true;
+            submitBtn.disabled = true;
+        }
+
+        // Toggle Password Visibility Logic
+        document.querySelector('.toggle-password').addEventListener('click', function() {
+            const input = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Email/Password Routine
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!initializedSuccessfully) return;
+            alertBanner.classList.add('hidden');
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            try {
+                await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                await completeAuthFlow(userCredential.user);
+            } catch (error) {
+                displayError(error.message);
+            }
+        });
+
+        // Google Sign-In Routine
+        googleBtn.addEventListener('click', async () => {
+            if (!initializedSuccessfully) return;
+            alertBanner.classList.add('hidden');
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (!userDoc.exists()) {
+                    await setDoc(doc(db, "users", user.uid), {
+                        uid: user.uid,
+                        fullName: user.displayName || "Google User",
+                        email: user.email,
+                        createdAt: new Date().toISOString(),
+                        profilePhoto: user.photoURL || ""
+                    });
+                }
+                await completeAuthFlow(user);
+            } catch(error) {
+                displayError(error.message);
+            }
+        });
+
+        // Forgot Password Action Channel
+        document.getElementById('forgot-password-link').addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (!initializedSuccessfully) return;
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                showNotification("Please provide your email address in the field first.", true);
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showNotification("Password reset email sent successfully!");
+            } catch(err) {
+                showNotification(err.message, true);
+            }
+        });
+
+        async function completeAuthFlow(user) {
+            const synced = await syncServerSession(user);
+            if (synced) {
+                showNotification("Authenticated successfully.");
+                window.location.href = "/dashboard";
+            } else {
+                throw new Error("Unable to sync session validation state to backend application servers.");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Engine | Priorix AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/analytics.css">
+    
+    <!-- Chart.js Injection Node for Dynamic Canvas Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation Anchor Component -->
+        <aside class="sidebar">
+            <div class="sidebar-brand"><span class="logo-dot"></span> Priorix<span>AI</span></div>
+            <nav class="sidebar-menu">
+                <a href="/dashboard" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Workspace</a>
+                <a href="/calendar" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Timeline Sync</a>
+                <a href="/tasks" class="menu-item"><i class="fa-solid fa-list-check"></i> Task Core</a>
+                <a href="/goals" class="menu-item"><i class="fa-solid fa-bullseye"></i> Goal & Habits</a>
+                <a href="/analytics" class="menu-item active"><i class="fa-solid fa-chart-line"></i> Analytics Matrix</a>
+            </nav>
+        </aside>
+
+        <!-- Main Analytics Workspace -->
+        <div class="main-content">
+            <header class="top-navbar">
+                <h2>Productivity Analytics Dashboard</h2>
+                <div class="time-range-selector">
+                    <button class="range-btn active">System Overview</button>
+                </div>
+            </header>
+
+            <main class="analytics-workspace-container">
+                
+                <!-- Section 1: High-Level Operational Statistics Cards -->
+                <section class="metrics-summary-ribbon">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon completed-color"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-label">Completed Velocity</span>
+                            <h3 id="stat-completed-count">142</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon missed-color"><i class="fa-solid fa-circle-exclamation"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-label">Missed Deadlines</span>
+                            <h3 id="stat-missed-count">8</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon streak-color"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-label">Peak Routine Streak</span>
+                            <h3 id="stat-streak-count">18 Days</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon ratio-color"><i class="fa-solid fa-percentage"></i></div>
+                        <div class="stat-data">
+                            <span class="stat-label">Success Yield Ratio</span>
+                            <h3 id="stat-ratio-percentage">94.6%</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Core Matrix Graph Charting Grid Layout -->
+                <section class="charts-visualization-grid">
+                    
+                    <!-- Weekly & Monthly Productivity Profiles -->
+                    <div class="chart-card glass-card span-2">
+                        <h4>Weekly vs Monthly Productivity Output</h4>
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="chart-productivity-trends"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Macro Target Progress Completion Distribution -->
+                    <div class="chart-card glass-card">
+                        <h4>Task Completion Ratios</h4>
+                        <div class="chart-canvas-wrapper flex-center">
+                            <canvas id="chart-completion-distribution"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Strategic Milestones Framework Map Tracking -->
+                    <div class="chart-card glass-card">
+                        <h4>Goal Milestones Progression Scale</h4>
+                        <div class="chart-canvas-wrapper">
+                            <canvas id="chart-goal-progression"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Productivity Concentration Grid Heatmap Wrapper -->
+                    <div class="chart-card glass-card span-2">
+                        <h4>System Execution Density Heatmap</h4>
+                        <div class="heatmap-scroll-bound">
+                            <div class="heatmap-grid-container" id="heatmap-grid-sink">
+                                <!-- Calendar Grid Blocks injected here via JavaScript engine loops -->
+                            </div>
+                        </div>
+                        <div class="heatmap-legend">
+                            <span>Fewer Completions</span>
+                            <div class="legend-block scale-0"></div>
+                            <div class="legend-block scale-1"></div>
+                            <div class="legend-block scale-2"></div>
+                            <div class="legend-block scale-3"></div>
+                            <span>Highly Productive</span>
+                        </div>
+                    </div>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Analytics UI Logic Orchestrator Modules Link -->
+    <script type="module" src="../static/js/analytics.js"></script>
+</body>
+</html>

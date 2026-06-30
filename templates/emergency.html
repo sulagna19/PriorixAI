@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Rescue Mode | Priorix AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/emergency.css">
+</head>
+<body class="emergency-theme">
+
+    <div class="dashboard-wrapper">
+        <!-- Main Content Core Area -->
+        <div class="main-content full-width-emergency">
+            
+            <!-- System Alert Status Header -->
+            <header class="emergency-navbar">
+                <div class="alert-brand animate-pulse-border">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 
+                    <span>EMERGENCY RESCUE MODE PROTOCOL ACTIVATED</span>
+                </div>
+                <div class="nav-actions">
+                    <span class="countdown-badge" id="global-rescue-countdown">Calculating Risk...</span>
+                    <a href="/dashboard" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Exit to Workspace</a>
+                </div>
+            </header>
+
+            <main class="rescue-grid-layout">
+                
+                <!-- Left Hand Column: High Focus Essential Task Execution Matrix -->
+                <div class="rescue-main-panel glass-card border-hazard">
+                    <div class="panel-header-row">
+                        <h3><i class="fa-solid fa-fire-flame-curved"></i> High-Urgency Target Queue</h3>
+                        <span class="badge badge-danger">T-Minus 24h</span>
+                    </div>
+
+                    <div class="essential-tasks-list" id="erm-task-sink">
+                        <!-- Urgent tasks fetched dynamically populate here -->
+                    </div>
+
+                    <!-- Live Aggregated Completion Trajectory Parameters -->
+                    <div class="completion-trajectory-footer">
+                        <div class="trajectory-metric">
+                            <span class="label">Total Burn Time Required:</span>
+                            <strong id="erm-total-duration">0 mins</strong>
+                        </div>
+                        <div class="trajectory-metric">
+                            <span class="label">Estimated Completion Clearance:</span>
+                            <strong id="erm-eta-timestamp" class="text-hazard">Analyzing Matrix...</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hand Column: AI Generative Tactics Framework Output -->
+                <div class="rescue-sidebar-panel">
+                    
+                    <!-- Pomodoro High Velocity Focus Engine Timer Module -->
+                    <div class="glass-card pomodoro-card-wrapper border-hazard">
+                        <h4><i class="fa-solid fa-stopwatch"></i> Tactical Pomodoro Matrix</h4>
+                        <div class="pomodoro-timer-display" id="pomodoro-time-string">25:00</div>
+                        <div class="pomodoro-controls-row">
+                            <button class="btn btn-primary btn-sm" id="btn-pomodoro-toggle">Start Interval</button>
+                            <button class="btn btn-secondary btn-sm" id="btn-pomodoro-reset">Reset</button>
+                        </div>
+                        <div class="pomodoro-phase-label" id="pomodoro-phase">Focus Phase 1</div>
+                    </div>
+
+                    <!-- Gemini AI Dynamic Rescue Action Plan Outputs Holder Components -->
+                    <div class="glass-card ai-blueprint-rescue-card">
+                        <h4><i class="fa-solid fa-wand-magic-sparkles"></i> AI Tactical Blueprint Strategy</h4>
+                        
+                        <div class="ai-loading-container" id="erm-ai-loader">
+                            <div class="quantum-spinner-hazard"></div>
+                            <p>Synthesizing crash-schedule matrix...</p>
+                        </div>
+
+                        <div class="ai-rescue-content-pane hidden" id="erm-ai-content">
+                            <div class="strategy-section">
+                                <h5><i class="fa-solid fa-bolt"></i> Quick Action Plan</h5>
+                                <p id="ai-rescue-plan"></p>
+                            </div>
+                            <div class="strategy-section">
+                                <h5><i class="fa-solid fa-cubes"></i> Structured Time Blocks</h5>
+                                <p id="ai-rescue-blocks"></p>
+                            </div>
+                            <div class="strategy-section highlight-motivation">
+                                <p><strong><i class="fa-solid fa-shield-halved"></i> Mindset Core:</strong> <em id="ai-rescue-motivation"></em></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Script Application Logic Interconnect Core Link -->
+    <script type="module" src="../static/js/emergency.js"></script>
+</body>
+</html>

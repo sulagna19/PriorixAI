@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager | Priorix AI</title>
+    <!-- Core Typography & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Unified Application Styles sheets -->
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/task.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <!-- Shared Sidebar Section -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-dot"></span> Priorix<span>AI</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="/dashboard" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Workspace</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-calendar-days"></i> Timeline Sync</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Architect</a>
+                <a href="/tasks" class="menu-item active"><i class="fa-solid fa-list-check"></i> Task Core</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Task Frame -->
+        <div class="main-content">
+            
+            <!-- Context Control Top Bar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebar-mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+                    <h2>Task Matrix Repository</h2>
+                </div>
+                <div class="view-switcher-zone">
+                    <button class="view-toggle-btn active" id="switch-list-view" title="List View"><i class="fa-solid fa-list"></i> List</button>
+                    <button class="view-toggle-btn" id="switch-kanban-view" title="Kanban Board"><i class="fa-solid fa-table-columns"></i> Kanban</button>
+                </div>
+                <div class="navbar-right">
+                    <button class="btn btn-primary" id="trigger-add-modal"><i class="fa-solid fa-plus"></i> New Task Target</button>
+                </div>
+            </header>
+
+            <!-- Interactive Processing Space -->
+            <main class="task-workspace-container">
+                
+                <!-- view variant A: Linear Stack Matrix List -->
+                <div class="view-viewport explicit-list-view" id="metadata-list-view-frame">
+                    <div class="glass-card table-wrapper-card">
+                        <table class="task-data-table">
+                            <thead>
+                                <tr>
+                                    <th width="40px">State</th>
+                                    <th>Task Context Description</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Estimated allocation</th>
+                                    <th>Target Window Deadline</th>
+                                    <th width="100px" class="text-right">Operations</th>
+                                </tr>
+                            </thead>
+                            <tbody id="list-tasks-target-sink">
+                                <!-- Async data injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- view variant B: Agile Kanban Grid Board (Hidden by default) -->
+                <div class="view-viewport explicit-kanban-view hidden" id="metadata-kanban-board-frame">
+                    <div class="kanban-board-grid">
+                        
+                        <!-- Column: Backlog Queue -->
+                        <div class="kanban-lane-column" data-status="Todo">
+                            <div class="lane-header todo-bar">
+                                <span>Todo Queue</span>
+                                <span class="counter-badge" id="count-todo">0</span>
+                            </div>
+                            <div class="kanban-cards-dropzone" id="lane-todo-sink"></div>
+                        </div>
+
+                        <!-- Column: Flow Execution State -->
+                        <div class="kanban-lane-column" data-status="In Progress">
+                            <div class="lane-header progress-bar">
+                                <span>In Progress Flow</span>
+                                <span class="counter-badge" id="count-progress">0</span>
+                            </div>
+                            <div class="kanban-cards-dropzone" id="lane-progress-sink"></div>
+                        </div>
+
+                        <!-- Column: Operations Complete -->
+                        <div class="kanban-lane-column" data-status="Completed">
+                            <div class="lane-header complete-bar">
+                                <span>Completed Validation</span>
+                                <span class="counter-badge" id="count-completed">0</span>
+                            </div>
+                            <div class="kanban-cards-dropzone" id="lane-completed-sink"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Unified Form Overlay Dialog Modal (Handles both Add & Edit actions) -->
+    <div class="modal-overlay hidden" id="task-modal-frame">
+        <div class="modal-surface glass-card slide-down">
+            <div class="modal-header">
+                <h3 id="modal-action-title">Configure Operational Task Target</h3>
+                <button class="close-modal-btn" id="close-modal-x"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="task-mutation-form" class="modal-form-body">
+                <input type="hidden" id="field-task-id">
+                
+                <div class="form-row-full">
+                    <label for="task-title">Task Core Title</label>
+                    <input type="text" id="task-title" placeholder="Define processing clear description target..." required>
+                </div>
+
+                <div class="form-grid-2x2">
+                    <div>
+                        <label for="task-category">Category Scope</label>
+                        <select id="task-category">
+                            <option value="Work">Corporate Work</option>
+                            <option value="Development">Dev Engineering</option>
+                            <option value="AI Prompts">AI Pipelines</option>
+                            <option value="Personal">Personal Routine</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="task-priority">Priority Metrics Rank</label>
+                        <select id="task-priority">
+                            <option value="Low">Low Priority</option>
+                            <option value="Medium" selected>Medium Target</option>
+                            <option value="High">High Urgency</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="task-duration">Estimated Allocation (Mins)</label>
+                        <input type="number" id="task-duration" placeholder="e.g. 60" min="5" value="30">
+                    </div>
+                    <div>
+                        <label for="task-deadline">Target Deadline Stamp</label>
+                        <input type="datetime-local" id="task-deadline" required>
+                    </div>
+                </div>
+
+                <div class="form-row-full">
+                    <label for="task-tags">Meta Tags Mapping (Comma Separated)</label>
+                    <input type="text" id="task-tags" placeholder="auth, ui-refactor, configuration-block">
+                </div>
+
+                <div class="form-row-full">
+                    <label for="task-notes">Context Explanatory Notes</label>
+                    <textarea id="task-notes" rows="3" placeholder="Append execution notes or configuration markers context parameters..."></textarea>
+                </div>
+
+                <div class="modal-action-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Abort Changes</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-task">Commit Target Parameters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script Injection Architecture Modules -->
+    <script type="module" src="../static/js/task.js"></script>
+</body>
+</html>
+<div class="user-profile-widget">
+    {% if current_user %}
+        <img src="{{ current_user.get('profilePhoto') or '/static/img/default-avatar.png' }}" alt="Profile Photo" width="40">
+        <span>Welcome, {{ current_user.get('email') }}</span>
+        <form action="/api/auth/logout" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-link">Sign Out</button>
+        </form>
+    {% endif %}
+</div>

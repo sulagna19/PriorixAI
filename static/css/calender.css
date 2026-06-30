@@ -1,0 +1,75 @@
+.calendar-workspace-grid {
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    height: calc(100vh - 90px);
+    overflow: hidden;
+}
+
+.panel-container {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-container h3 {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.agenda-feed-sink {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 6px;
+}
+
+/* Agenda Event Row Components CSS Card rules */
+.event-agenda-card {
+    background: var(--color-white);
+    border: 1px solid rgba(16, 42, 67, 0.05);
+    border-left: 4px solid var(--color-primary);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+}
+.event-agenda-card:hover { transform: translateX(2px); }
+
+.event-details-block h5 { font-size: 0.92rem; font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+.event-details-block span { font-size: 0.78rem; color: var(--color-text-secondary); }
+
+/* Suggestion Slots Layout CSS */
+.free-gap-card {
+    background: rgba(3, 110, 121, 0.02);
+    border: 1px dashed var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+}
+
+.free-gap-card i { font-size: 1.1rem; }
+
+.micro-loader {
+    width: 24px; height: 24px;
+    border: 2px solid rgba(16, 42, 67, 0.1);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
